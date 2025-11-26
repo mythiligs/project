@@ -1,0 +1,105 @@
+show databases;
+create database project1;
+use project1;
+
+create table Customer(
+customerid int primary key,
+cname varchar(20) not null,
+address varchar(30) not null,
+phno varchar(25) not null,
+email varchar(20) unique );
+
+select* from Customer;
+
+insert into Customer values(1,"rajesh","pn palayam coimbatore","9670705315","rajesh@gmail.com"),
+(2,"suresh","palayur chennai","9767701315","suresh@gmail.com"),
+(3,"mahesh","bangalore","9673330235","mahesh@gmail.com"),
+(4,"rajeshkumar","peelamedu coimbatore","9676702315","kumar@gmail.com"),
+(5,"joseph","near salem","9675702315","joseph@gmail.com"),
+(6,"nathipriya","heman nagar cbe","9137742315","nathi@gmail.com"),
+(7,"arjun","lakhmi street coimbatore","9153712315","arjun@gmail.com"),
+(8,"mythili","pn palayam coimbatore","8677702315","myth@gmail.com"),
+(9,"subi","2/13 velakovil ","9673302519","subi@gmail.com"),
+(10,"mouni","10/11 aaman salem","9771702345","mouni@gmail.com");
+drop table Customer;
+select*from Customer;
+
+create table Meter(
+meterid int primary key,
+custid int not null,
+installationdate date not null,
+lastreadingdate date not null,
+constraint ck1 foreign key(custid) references Customer(customerid)
+on delete cascade);
+drop table Meter;
+insert into Meter values(
+101,1,'2024-01-10','2025-11-01'),
+(102,2,'2024-05-05','2025-10-18'),
+(103,3,'2023-08-20','2025-9-16'),
+(104,4,'2022-08-20','2025-7-30'),
+(105,5,'2024-08-20','2025-10-13'),
+(106,7,'2024-09-20','2025-10-12');
+
+
+create table Electricity(
+usageid int primary key,
+meterid int not null,
+readingdate date not null,
+usageunit int ,
+constraint ck2
+foreign key(meterid) references Meter(meterid) on delete cascade,
+constraint ck3
+check(usageunit>=0));
+drop table Electricity;
+
+insert into Electricity values(
+1001,101,'2025-01-12',150),
+(1002,106,'2025-02-22',152),
+(1003,104,'2025-03-2',154),
+(1004,104,'2025-04-9',143),
+(1005,102,'2024-11-14',175),
+(1006,106,'2024-11-16',189);
+
+create table Bill(
+billid int primary key,
+meterid int not null,
+billdate date not null,
+amtdue int ,
+duedate date not null,
+paid int not null default 0,
+constraint ck4
+foreign key(meterid) references Meter(meterid)
+);
+drop table Bill;
+insert into Bill values
+(11,101,'2025-07-02',1200,'2025-07-28',1),
+(12,101,'2025-11-05',2200,'2025-11-25',0),
+(13,104,'2025-10-10',2100,'2025-10-30',1),
+(14,102,'2025-10-05',1000,'2025-10-25',0),
+(15,103,'2025-10-20',2500,'2025-11-09',0),
+(16,102,'2025-11-10',1002,'2025-11-30',1);
+
+create table payment(
+pid int primary key,
+billid int not null,
+paymentdate date not null,
+amtpaid int,
+constraint ck5
+foreign key(billid) references Bill(billid),
+constraint ck6
+check(amtpaid>=0));
+
+insert into payment values
+(1,11,'2025-10-15',1200),
+(2,12,'2025-09-20',2200),
+(3,13,'2025-08-25',220),
+(4,14,'2025-11-02',400),
+(5,15,'2025-11-10',100),
+(6,16,'2025-10-22',900);
+
+
+select* from Customer;
+select * from Meter;
+select * from Electricity;
+select * from Bill;
+select * from payment;
